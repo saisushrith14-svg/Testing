@@ -1,0 +1,314 @@
+
+
+
+
+class ListNode(object):
+        def __init__(self, val=0, next=None):
+            self.val = val
+            self.next = next
+
+class Solution(object):
+    def plusOne(self, digits):
+        t=0
+        for i in digits:
+            t=t*10
+            t=t+i
+        t+=1
+        s=[]
+        while t!=0:
+            s.append(t%10)
+            t=t//10
+        digits[:] = reversed(s)
+        return digits
+    
+    
+    
+    
+    def binarysearch(self, nums, target):
+        l=0
+        r=len(nums)-1
+        mid=len(nums)-1//2
+        while l<mid:
+            if nums[l] >= target:
+                return l
+            elif nums[r] <= target :
+                return r
+            l += 1
+            r -= 1
+
+
+
+    def plusOneOpt(self, digits):
+
+        for i in range(len(digits)-1, -1, -1):
+
+            if digits[i] < 9:
+                digits[i] += 1
+                return digits
+
+            digits[i] = 0
+
+        return [1] + digits
+    
+    def addBinary(self, a, b):
+        carry=0
+        A=[]
+        B=[]
+        C=[]
+        for i in str(a):
+            A.append(int(i))
+        for i in str(b):
+            B.append(int(i))
+
+        if len(A)<len(B):
+            while(len(A)!=len(B)): A.append(0)
+        if len(A)>len(B):
+            while(len(A)!=len(B)): B.append(0)
+        for i in range(0,len(A)):
+            if A[i]+B[i]+carry==0:
+                C.append(0)
+            if A[i]+B[i]+carry==1:
+                C.append(1)
+            if A[i]+B[i]+carry==2:
+                C.append(0)
+                carry=1
+            if A[i]+B[i]+carry==3:
+                C.append(1)
+                carry=1
+        return int(''.join(str(x) for x in reversed(C)))
+
+        
+    def mergeTwoLists(self, list1, list2):
+        l=self.ListNode(0)
+        curr=l
+        i=list1
+        j=list2
+        while list1 and list2:
+            if list1.val<=list2.val:
+                curr.next=list1
+                list1=list1.next
+            else :
+                curr.next=list2
+                list2=list2.next
+            curr=curr.next
+        if list1: curr.next=list1
+        if list2: curr.next=list2
+        return l.next
+    def ListNode(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+    class ListNode(object):
+        def __init__(self, val=0, next=None):
+            self.val = val
+            self.next = next
+
+    def addTwoNumbers(self, l1, l2):
+        total=0
+        l=self.ListNode(0)
+        curr=l
+        c=0
+        while l1 or l2 or c:
+            total = total +(l1.val if l1 else 0)+(l2.val if l2 else 0)
+            if total>=10:
+                c=1
+                total=total-10
+            else:        
+                c=0
+                curr.next=self.ListNode(total)
+                curr=curr.next
+            l1=l1.next if l1 else None
+            l2=l2.next if l2 else None
+        return l.next
+    
+
+    def lengthOfLongestSubstring(self, s):
+        a=""
+        c=0
+        for i in s:
+            if i not in a:
+                a=a+i
+                c=max(c,len(a))
+            else:
+                a=a[a.index(i)+1:]+i
+        return c
+    
+    def removeNthFromEnd(self, head, n):
+        d=self.ListNode(0)
+        d.next=head
+        fast=d
+        slow=d
+
+        for _ in range(n+1):
+            fast=fast.next
+
+        while fast:
+            fast=fast.next
+            slow=slow.next
+        slow.next=slow.next.next
+        return d.next
+    
+    def findMedianSortedArrays(self, nums1, nums2):
+        m=len(nums1)
+        n=len(nums2)
+        mid=(m+n)//2
+        a=[]
+        l=0
+        f=0
+        while len(a)<mid+1:
+            if l<m and f<n:
+                if nums1[l]<nums2[f]:
+                    a.append(nums1[l])
+                    l+=1
+                else:
+                    a.append(nums2[f])
+                    f+=1
+            elif l<m:
+                a.append(nums1[l])
+                l+=1
+            else:
+                a.append(nums2[f])
+                f+=1
+        if (m+n)%2==0:
+            return (a[-1]+a[-2])/2
+        else:
+            return a[-1]
+                
+
+#1,2   3,4 
+    def expand(self, s, l, r):
+        while l>=0 and r<len(s) and s[l]==s[r]:
+            l-=1
+            r+=1
+        return r+1-l
+    def longestPalindrome(self, s):
+        if len(s)<2:
+            return s
+        st=0
+        e=0
+        for i in range(len(s)):
+            l1=self.expand(s, i, i)
+            l2=self.expand(s, i, i+1)
+            l=max(l1, l2)
+            if l>e-st:
+                st=i-(l-1)//2
+                e=i+l//2
+        return s[st:e+1]
+    
+
+    def longestPalindromeOpt(self, s):
+            if len(s)<2:
+                return s
+            p=[max(self.expandOpt(s, 0,0), self.expandOpt(s, 0,1))]
+            c=0
+            R=0
+            cs=""
+            for i in range(0,len(s)*2+1):
+                if i%2==0:
+                    cs=cs+"#"
+                else:
+                    cs=cs+s[i//2]
+                    
+            for i in range(len(cs)):
+                if i<R:
+                    if i+p[i]>R:
+                        c=i
+                        R=i+p[i]
+                    else:
+                        p.append(self.expandOpt(cs, i-p[i], i+p[i]))
+                        if i+p[i]>R:
+                            c=i
+                            R=i+p[i]
+                else:
+                    p.append(self.expandOpt(cs, i, i))
+                    if i+p[i]>R:
+                        c=i
+                        R=i+p[i ]
+            return cs[c-p[c]:c+p[c]+1].replace("#", "")
+    def expandOpt(self, s, l, r):
+        while l>=0 and r<len(s) and s[l]==s[r]:
+                l-=1
+                r+=1
+        return (r-1-l)//2
+
+
+    def floyed(self, head):
+        slow=head
+        fast=head
+        while fast and fast.next:
+            slow=slow.next
+            fast=fast.next.next
+            if slow==fast:
+                slow=head
+                while slow!=fast:
+                    slow=slow.next
+                    fast=fast.next
+                return slow
+        return False
+        
+    def zigzag(self, s, numRows):
+        a=""
+        if numRows==1:
+            return s
+        for i in range(numRows):
+            for j in range(i, len(s), 2*numRows-2):
+                a=a+s[j]
+                if i!=0 and i!=numRows-1 and j+2*(numRows-i-1)<len(s):
+                    a=a+s[j+2*numRows-2-2*i]
+        return a
+    def firstrepeating(self, s):
+        for i in range(len(s)):
+            if s[i] in s[i+1:]:
+                return s[i]
+        return False
+    def uniquepathingrid(self, m, n, r,u):
+        ft=self.factorial(m,n)
+        f1=self.factorial(r,u)
+        f2=self.factorial(m-u, n-r-1)
+        t=ft - f1*f2
+        return t
+    
+    def factorial(self, m,n):
+        fact1=1
+        fact2=1
+        fact3=1
+        for i in range(1, m+1):
+            fact1 *= i
+            fact3 *= i
+        for i in range(1, n+1):
+            fact2 *= i
+            fact3 *= i+m
+        total=fact3//(fact1*fact2)
+        return total
+    def sortColors(self, nums):
+        o=[]
+        co=0
+        ct=0
+        for i in nums:
+            if i==0:
+                o.append(0)
+            if i==1:
+                co+=1
+            if i==2:
+                ct+=1
+        while co!=0 or ct!=0: 
+            if co!=0:
+                o.append(1)
+                co-=1
+            else:
+                o.append(2)
+                ct-=1 
+        return o
+    
+    def kadanes(self, nums):
+        max_so_far=nums[0]
+        curr=0
+        if max_so_far<0:max_so_far=0
+        for i in nums:
+            max_so_far=max_so_far+i
+            if max_so_far<0:max_so_far=0
+            if max_so_far>curr:curr=max_so_far
+        
+        return curr
+    
+print(Solution().kadnes([-2,7,4,-3]))
