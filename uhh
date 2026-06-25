@@ -295,7 +295,7 @@ class Solution(object):
             if co!=0:
                 o.append(1)
                 co-=1
-            else:
+            else:       
                 o.append(2)
                 ct-=1 
         return o
@@ -311,4 +311,4 @@ class Solution(object):
         
         return curr
     
-print(Solution().kadnes([-2,7,4,-3]))
+            
